@@ -62,6 +62,16 @@ main { padding-top: 10px; }
   text-transform: uppercase;
   background: url("../files/gr2.jpg") 50% 0 no-repeat;
 }
+/* коли меню переноситься на 2 рядки, смуга розтягується на весь блок */
+@media (max-width: 720px) {
+  #nav { background-size: 100% 100%; gap: 0 18px; }
+}
+/* вузькі екрани: рівна сітка 4 + 3, кожен ряд на всю ширину */
+@media (max-width: 520px) {
+  #nav { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; padding: 0 8px; font-size: 13px; letter-spacing: .06em; }
+  #nav a { grid-column: span 3; text-align: center; white-space: nowrap; }
+  #nav a:nth-child(n+5) { grid-column: span 4; }
+}
 #nav a { color: var(--nav); }
 #nav a:hover, #nav a[aria-current="page"] { color: var(--link); }
 
