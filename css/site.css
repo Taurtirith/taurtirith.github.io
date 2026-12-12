@@ -47,8 +47,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 main { padding-top: 10px; }
 
 /* ---------- шапка і меню ---------- */
-#header { margin: 0; }
-.logo { display: inline-block; vertical-align: top; width: auto; max-width: 100%; height: auto; }
+#header { text-align: center; }
+.logo { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; }
 
 #nav {
   display: flex;
