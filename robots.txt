@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taurtirith.github.io/sitemap.xml
