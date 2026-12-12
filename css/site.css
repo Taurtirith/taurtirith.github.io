@@ -1,0 +1,166 @@
+/* Taurtirith Photography: єдиний стиль сайту (замінює files/stylesheet.css, engine1/style.css, css/lightbox*.css) */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bg: #020101;
+  --text: #888;
+  --heading: #ddd;
+  --link: #b5e494;
+  --nav: #ccc;
+  --gutter: clamp(12px, 4vw, 24px);
+  color-scheme: dark;
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 14px/1.2 Tahoma, Geneva, sans-serif;
+  text-align: center;
+  color: var(--text);
+  background: var(--bg) url("../files/gr.jpg") 50% 0 no-repeat fixed;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* fixed-фон на мобільних працює некоректно і гальмує прокрутку */
+@media (max-width: 800px), (hover: none) {
+  body { background-attachment: scroll; background-size: 1400px auto; }
+}
+
+img { border: 0; max-width: 100%; height: auto; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, p { margin: 0; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: #fff; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+#page { padding: 0 0 24px; }
+#header, main, .cred { max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+main { padding-top: 10px; }
+
+/* ---------- шапка і меню ---------- */
+#header { margin: 0; }
+.logo { display: inline-block; vertical-align: top; width: auto; max-width: 100%; height: auto; }
+
+#nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 24px;
+  margin: 6px 0 10px;
+  padding: 0 var(--gutter);
+  font: 14px/37px sans-serif, Helvetica;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: url("../files/gr2.jpg") 50% 0 no-repeat;
+}
+#nav a { color: var(--nav); }
+#nav a:hover, #nav a[aria-current="page"] { color: var(--link); }
+
+/* ---------- заголовки ---------- */
+h1 {
+  font: normal clamp(21px, 5vw, 26px)/16px "Times New Roman", Times, serif;
+  font-variant: small-caps;
+  letter-spacing: .1em;
+  color: var(--heading);
+  padding: 24px 0 12px;
+}
+
+/* ---------- галерея ---------- */
+.gallery {
+  --row: 150px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+  max-width: 660px;
+  margin: 8px auto 0;
+}
+@media (min-width: 560px) {
+  .gallery { --row: 200px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.gallery li { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.gallery a { display: flex; max-width: 100%; max-height: 100%; }
+.gallery img { max-height: 100%; width: auto; }
+
+.img { box-shadow: 0 0 18px rgba(0, 0, 0, .99); }
+.imgLarge { margin: 12px auto; }
+
+/* ---------- сторінка About ---------- */
+main > .p2 { max-width: 480px; text-align: justify; margin: 12px auto; line-height: 1.35; }
+.social { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 16px 0; }
+.social img { display: block; }
+
+/* ---------- підвал ---------- */
+.cred { margin-top: 22px; margin-bottom: 0; font-size: 12px; line-height: 1.2; }
+.cred a { color: var(--heading); }
+.cred a:hover { color: var(--link); }
+
+/* ---------- слайдер на головній ---------- */
+.slider {
+  position: relative;
+  max-width: 1060px;
+  margin: 20px auto 0;
+  aspect-ratio: 1060 / 596;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 10px #000;
+}
+.slider img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 1;
+}
+.slider img.is-in { opacity: 0; transition: opacity var(--fade, 3600ms) ease; }
+.slider img.is-in.is-visible { opacity: 1; }
+
+/* ---------- лайтбокс (<dialog>) ---------- */
+.lb {
+  border: 0; padding: 0; margin: 0;
+  width: 100vw; height: 100vh; height: 100dvh;
+  max-width: none; max-height: none;
+  background: transparent;
+  color: #ccc;
+  overflow: hidden;
+}
+.lb::backdrop { background: rgba(0, 0, 0, .85); }
+.lb[open] { display: flex; align-items: center; justify-content: center; }
+.lb-fig { position: relative; margin: 0; max-width: 100%; max-height: 100%; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+.lb-img {
+  display: block;
+  max-width: min(100%, 1200px);
+  max-height: calc(100dvh - 90px);
+  width: auto; height: auto;
+  border: 4px solid #fff; border-radius: 4px;
+  background: #fff;
+  touch-action: pan-y pinch-zoom;
+}
+.lb-count { margin-top: 8px; font-size: 12px; color: #999; min-height: 1em; }
+.lb button {
+  position: absolute; border: 0; cursor: pointer; padding: 0;
+  background-color: transparent; background-repeat: no-repeat;
+  opacity: .75; transition: opacity .2s;
+}
+.lb button:hover, .lb button:focus-visible { opacity: 1; }
+.lb-close { top: 12px; right: 12px; width: 44px; height: 44px; background-image: url("../images/close.png"); background-position: center; }
+.lb-prev, .lb-next { top: 0; bottom: 0; width: 22%; min-width: 56px; }
+.lb-prev { left: 0; background-image: url("../images/prev.png"); background-position: 8px 50%; }
+.lb-next { right: 0; background-image: url("../images/next.png"); background-position: calc(100% - 8px) 50%; }
+.lb-prev:focus-visible, .lb-next:focus-visible { outline: 0; opacity: 1; }
+.lb-single .lb-prev, .lb-single .lb-next { display: none; }
+@media (hover: hover) {
+  .lb-prev, .lb-next { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider img.is-in { transition: none; }
+  .lb button { transition: none; }
+}
