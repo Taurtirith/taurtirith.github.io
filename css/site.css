@@ -12,7 +12,8 @@
   color-scheme: dark;
 }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* вимикає авто-збільшення тексту на мобільних: Chrome/Safari (-webkit-), Firefox для Android (-moz-, font inflation) */
+html { -webkit-text-size-adjust: 100%; -moz-text-size-adjust: none; text-size-adjust: 100%; }
 
 /* Chrome на Android малює синій прямокутник при дотику; замінюємо власним відгуком */
 a, button, .gallery li, .lb button { -webkit-tap-highlight-color: transparent; }
