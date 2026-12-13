@@ -77,11 +77,14 @@ main { padding-top: 10px; }
 /* вузькі екрани (телефон, портрет): Home прибрано (логотип веде на головну), 6 пунктів у сітці 3 x 2.
    Розділювач .nav-br (у HTML після APN) гарантує перенос рядка; при дуже великому шрифті пункти переносяться далі. */
 .nav-br { display: none; }
+.nav-short { display: none; }
 @media (max-width: 520px) {
   #nav { gap: 0; padding: 0 6px; font-size: 13px; line-height: max(44px, 2.85em); letter-spacing: .04em; }
   #nav a { flex: 1 1 0; min-width: max-content; padding: 0 .3em; text-align: center; white-space: nowrap; }
   #nav a[href="/"] { display: none; }
   .nav-br { display: block; flex: 0 0 100%; height: 0; }
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
 }
 
 
