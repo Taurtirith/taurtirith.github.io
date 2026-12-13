@@ -74,12 +74,13 @@ main { padding-top: 10px; }
 @media (max-width: 720px) {
   #nav { background-size: 100% 100%; gap: 0 18px; }
 }
-/* вузькі екрани: рівна сітка 4 + 3, кожен ряд на всю ширину */
+/* вузькі екрани: 4 + 3 пункти; при великому шрифті/масштабі пункти самі переносяться на додаткові рядки */
 @media (max-width: 520px) {
-  #nav { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; padding: 0 8px; font-size: 13px; letter-spacing: .06em; }
-  #nav a { grid-column: span 3; text-align: center; white-space: nowrap; }
-  #nav a:nth-child(n+5) { grid-column: span 4; }
+  #nav { gap: 0; padding: 0 8px; font-size: 13px; line-height: 2.85; letter-spacing: .06em; }
+  #nav a { flex: 1 1 25%; min-width: max-content; padding: 0 .3em; text-align: center; white-space: nowrap; }
+  #nav a:nth-child(n+5) { flex-basis: 33.333%; }
 }
+
 #nav a { color: var(--nav); }
 #nav a:hover, #nav a[aria-current="page"] { color: var(--link); }
 
