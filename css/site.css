@@ -14,6 +14,13 @@
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
+/* Chrome на Android малює синій прямокутник при дотику; замінюємо власним відгуком */
+a, button, .gallery li, .lb button { -webkit-tap-highlight-color: transparent; }
+.gallery a:active img { opacity: .8; }
+#nav a:active { color: #fff; }
+.lb button:active { opacity: 1; }
+button { -webkit-appearance: none; appearance: none; }
+
 body {
   margin: 0;
   font: 14px/1.2 Tahoma, Geneva, sans-serif;
